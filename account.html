@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account - AR RAILWAYS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="auth.js"></script>
+  <script>window.SimpleAuth && window.SimpleAuth.requireAuth();</script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#233047}
+    header{position:sticky;top:0;z-index:10;background:#0b3d91;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .header-content{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:#fff;text-decoration:none;font-weight:600}
+    .card{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:18px;margin:18px 0}
+    h2{color:#0b3d91;margin:18px 0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .btn{background:#0b3d91;color:#fff;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+    .btn.link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+    @media(max-width:768px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div style="display:flex;align-items:center;gap:10px"><i class="fas fa-train" style="color:#ffd166"></i><strong>AR RAILWAYS</strong></div>
+      <nav>
+        <ul>
+          <li><a href="we.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="wallet.html"><i class="fas fa-wallet"></i> Wallet</a></li>
+          <li><a href="balance.html"><i class="fas fa-scale-balanced"></i> Balance</a></li>
+          <li><a href="payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+          <li><a href="#" onclick="window.SimpleAuth && window.SimpleAuth.logout(); return false;"><i class="fas fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2><i class="fas fa-user"></i> Account</h2>
+
+    <div class="card grid">
+      <div>
+        <h3>Profile</h3>
+        <p><strong>Name:</strong> John Doe</p>
+        <p><strong>Email:</strong> john.doe@example.com</p>
+        <p><strong>Mobile:</strong> +91 98765 43210</p>
+        <button class="btn" onclick="alert('Profile updated (demo)')"><i class="fas fa-pen"></i> Update Profile</button>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p>Manage your funds and payments.</p>
+        <p>
+          <a class="btn link" href="wallet.html"><i class="fas fa-wallet"></i> Go to Wallet</a>
+        </p>
+        <p>
+          <a class="btn link" href="payments.html"><i class="fas fa-credit-card"></i> Make a Payment</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Activity</h3>
+      <ul>
+        <li>Logged in from Chrome on Windows</li>
+        <li>Updated mobile number</li>
+        <li>Viewed ticket history</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

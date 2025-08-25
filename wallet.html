@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wallet - AR RAILWAYS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="auth.js"></script>
+  <script>window.SimpleAuth && window.SimpleAuth.requireAuth();</script>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#f5f7fb;color:#233047}
+    header{position:sticky;top:0;z-index:10;background:#0b3d91;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+    .container{max-width:1100px;margin:0 auto;padding:0 16px}
+    .header-content{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:#fff;text-decoration:none;font-weight:600}
+    .card{background:#fff;border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.08);padding:18px;margin:18px 0}
+    h2{color:#0b3d91;margin:18px 0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .btn{background:#0b3d91;color:#fff;border:none;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
+    .btn.link{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+    input{padding:10px;border:1px solid #d7dbe6;border-radius:8px;width:100%}
+    label{font-weight:700;margin:8px 0 6px;display:block}
+    .muted{color:#667085}
+    @media(max-width:768px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-content">
+      <div style="display:flex;align-items:center;gap:10px"><i class="fas fa-train" style="color:#ffd166"></i><strong>AR RAILWAYS</strong></div>
+      <nav>
+        <ul>
+          <li><a href="we.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="account.html"><i class="fas fa-user"></i> Account</a></li>
+          <li><a href="balance.html"><i class="fas fa-scale-balanced"></i> Balance</a></li>
+          <li><a href="payments.html"><i class="fas fa-credit-card"></i> Payments</a></li>
+          <li><a href="#" onclick="window.SimpleAuth && window.SimpleAuth.logout(); return false;"><i class="fas fa-right-from-bracket"></i> Logout</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2><i class="fas fa-wallet"></i> Wallet</h2>
+
+    <div class="card grid">
+      <div>
+        <h3>Current Balance</h3>
+        <p class="muted">This is demo data.</p>
+        <p style="font-size:28px;margin:6px 0 14px"><strong>₹ 2,450.00</strong></p>
+        <a class="btn link" href="payments.html"><i class="fas fa-ticket"></i> Use Wallet to Book</a>
+      </div>
+      <div>
+        <h3>Add Money</h3>
+        <label for="amt">Amount (₹)</label>
+        <input id="amt" type="number" min="1" value="500" />
+        <div style="height:10px"></div>
+        <button class="btn" onclick="addFunds()"><i class="fas fa-plus-circle"></i> Add Funds</button>
+        <p id="addMsg" class="muted" style="margin-top:10px"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Recent Wallet Transactions</h3>
+      <ul>
+        <li>+ ₹500 added via UPI</li>
+        <li>- ₹350 ticket payment</li>
+        <li>+ ₹100 cashback</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    function addFunds(){
+      var val = document.getElementById('amt').value || '0';
+      document.getElementById('addMsg').textContent = 'Initiated add funds of ₹' + val + ' (demo)';
+    }
+  </script>
+</body>
+</html>
